@@ -22,7 +22,11 @@ function Participant() {
   }, [participantId]);
 
   useEffect(() => {
-    const newSocket = io(window.location.origin.replace(':3000', ':3001'));
+    // In production, connect to same origin. In dev, connect to port 3001
+    const socketUrl = process.env.NODE_ENV === 'production'
+      ? window.location.origin
+      : window.location.origin.replace(':3000', ':3001');
+    const newSocket = io(socketUrl);
     setSocket(newSocket);
 
     newSocket.on('connect', () => {

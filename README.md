@@ -119,6 +119,29 @@ realtime-poll-app/
 - `poll:updated` - עדכון תוצאות
 - `vote:confirmed` - אישור הצבעה
 
+## העלאה לאינטרנט (Deploy)
+
+### Render.com (מומלץ - חינם)
+
+1. לך ל-[render.com](https://render.com) והירשם (חינם)
+2. לחץ על **New** → **Web Service**
+3. חבר את חשבון GitHub שלך
+4. בחר את הריפו הזה
+5. הגדרות:
+   - **Name**: `realtime-poll-app` (או שם אחר)
+   - **Build Command**: `cd client && npm install && npm run build && cd ../server && npm install`
+   - **Start Command**: `cd server && NODE_ENV=production node index.js`
+6. לחץ **Create Web Service**
+7. חכה כמה דקות - תקבל קישור כמו `https://realtime-poll-app.onrender.com`
+
+### Railway.app (אלטרנטיבה)
+
+1. לך ל-[railway.app](https://railway.app) והירשם
+2. לחץ על **New Project** → **Deploy from GitHub repo**
+3. בחר את הריפו
+4. הוסף משתנה סביבה: `NODE_ENV=production`
+5. תקבל קישור אוטומטית
+
 ## רישיון
 
 MIT
